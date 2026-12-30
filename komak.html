@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حمایت از آکادمی کتابخوانی نور</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;color:#fff;min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(232,184,109,.24),transparent 60%),
+    radial-gradient(700px 520px at 0% 100%,rgba(43,122,120,.40),transparent 60%),
+    linear-gradient(160deg,#071320,#0f2a3d);
+  padding:24px 15px 50px;position:relative;overflow-x:hidden;line-height:1.95;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(95px);opacity:.45;z-index:0;pointer-events:none}
+body::before{width:440px;height:440px;background:radial-gradient(circle,#e8b86d,transparent 70%);top:-170px;right:-150px}
+body::after{width:540px;height:540px;background:radial-gradient(circle,#2b7a78,transparent 70%);bottom:-220px;left:-180px}
+.app{position:relative;z-index:1;max-width:600px;margin:0 auto}
+
+.brand{text-align:center;margin-bottom:18px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 15px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(232,184,109,.28),rgba(43,122,120,.28));
+  border:1px solid rgba(255,255,255,.16);color:#f7d9a4}
+.brand h1{font-size:24px;margin:12px 0 6px;line-height:1.5}
+.brand .sub{font-size:13.5px;opacity:.82}
+
+.hero{
+  background:linear-gradient(145deg,rgba(232,184,109,.14),rgba(255,255,255,.04));
+  border:1px solid rgba(232,184,109,.35);border-radius:22px;padding:22px 18px;
+  margin-bottom:18px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+.hero p{font-size:15px;line-height:2.1;color:#fdf6e9}
+.hero .highlight{color:#f7d9a4;font-weight:800}
+
+.card{
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+  border-radius:20px;padding:20px 18px;margin-bottom:16px;backdrop-filter:blur(8px);
+  box-shadow:0 12px 30px rgba(0,0,0,.22);
+}
+.card h2{font-size:17.5px;color:#f7d9a4;margin-bottom:10px}
+.card p{font-size:13.8px;opacity:.92}
+
+.impact-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:480px){.impact-list{grid-template-columns:1fr}}
+.impact{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:12px;font-size:12.8px;line-height:1.85;
+}
+.impact b{color:#f7d9a4}
+
+.goal-box{margin-top:14px;background:rgba(0,0,0,.22);border-radius:14px;padding:14px}
+.goal-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px;color:#e6eef5}
+.goal-bar{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.goal-fill{height:100%;width:68%;background:linear-gradient(90deg,#e8b86d,#f6e0b5);border-radius:99px}
+
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.amount-btn{
+  font-family:inherit;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.08);color:#eaf2f9;border:1px solid rgba(255,255,255,.14);
+  transition:.2s;
+}
+.amount-btn.active{
+  background:linear-gradient(135deg,#e8b86d,#f0c987);color:#2a1c08;
+  font-weight:800;border-color:transparent;
+}
+
+.custom-amount-wrap{
+  display:none;margin-bottom:10px;
+}
+.custom-amount-wrap.show{display:block}
+.custom-amount-wrap label{
+  display:block;font-size:12.5px;opacity:.85;margin-bottom:6px;font-weight:700;
+}
+.custom-amount-wrap input{
+  width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;padding:11px 13px;color:#fff;font-family:inherit;font-size:15px;
+  outline:none;font-weight:700;letter-spacing:.5px;
+}
+.custom-amount-wrap input:focus{border-color:#e8b86d}
+
+.card-box{
+  background:rgba(7,19,32,.65);border:1.5px dashed rgba(232,184,109,.65);
+  border-radius:16px;padding:16px;text-align:center;margin:12px 0;
+}
+.card-label{font-size:12px;opacity:.75;margin-bottom:6px}
+.card-number{
+  direction:ltr;font-family:monospace;font-size:22px;font-weight:800;color:#f7d9a4;
+  letter-spacing:1.5px;word-break:break-all;user-select:all;
+}
+.card-owner{font-size:13.5px;margin-top:6px;color:#fff}
+.card-owner b{color:#f7d9a4}
+
+.btn{
+  font-family:inherit;font-size:14.5px;font-weight:800;border-radius:14px;
+  padding:13px 16px;border:none;cursor:pointer;transition:.18s;width:100%;margin-top:10px;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#e8b86d,#f5d69e);color:#2a1c08;
+  box-shadow:0 10px 26px rgba(232,184,109,.3);
+}
+.btn.secondary{
+  background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.17);
+}
+.btn:hover{transform:translateY(-1px)}
+
+.steps{counter-reset:step;margin-top:10px}
+.step{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:13.5px}
+.step-num{
+  flex:0 0 26px;height:26px;border-radius:50%;background:rgba(232,184,109,.2);
+  border:1px solid rgba(232,184,109,.5);color:#f7d9a4;display:flex;align-items:center;
+  justify-content:center;font-size:12.5px;font-weight:800;
+}
+
+.note{
+  background:rgba(232,184,109,.1);border-right:3px solid #e8b86d;
+  border-radius:10px;padding:12px;font-size:12.5px;margin-top:14px;line-height:1.9;
+}
+
+a{color:#f7d9a4;text-decoration:none}
+.footer{text-align:center;font-size:12px;opacity:.65;margin-top:26px}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(18px);
+  background:rgba(16,38,54,.97);border:1px solid rgba(255,255,255,.18);
+  padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;
+  z-index:70;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="brand">
+    <span class="badge">📚 آکادمی کتابخوانی نور</span>
+    <h1>چراغ کتاب‌خوانی را روشن نگه داریم</h1>
+    <p class="sub">حمایت مستقیم از تولید محتوا و ابزارهای رایگان کانال</p>
+  </header>
+
+  <section class="hero">
+    <p>
+      اگر تا امروز <span class="highlight">یک جمله، یک کارت کتاب، یک فلش‌کارت یا یک معرفی کتاب</span>
+      از آکادمی نور حال تو را بهتر کرده یا ذهنت را تکان داده،
+      این لحظه، لحظه‌ای است که <span class="highlight">تو چراغ بعدی را روشن کنی.</span>
+    </p>
+  </section>
+
+  <div class="card">
+    <h2>🌿 چرا حمایت تو حیاتی است؟</h2>
+    <p>
+      ما هیچ تبلیغ مزاحمی نمی‌گیریم و هیچ محتوایی را پشت دیوار پولی قفل نمی‌کنیم.
+      آکادمی نور با هزینه شخصی و عشق به کتاب زنده است؛ اما برای ادامه دادن به منابع، کتاب‌های تازه،
+      ابزارهای هوشمند و خلاصه‌های باکیفیت، به همراهی شما نیاز داریم.
+    </p>
+
+    <div class="impact-list">
+      <div class="impact">
+        <b>📖 ۵۰ هزار تومان</b><br>
+        سهم در تهیه و معرفی یک کتاب تازه در کانال
+      </div>
+      <div class="impact">
+        <b>🎙 ۱۰۰ هزار تومان</b><br>
+        کمک به ساخت خلاصه صوتی یا کارت‌پستال حرفه‌ای
+      </div>
+      <div class="impact">
+        <b>🛠 ۱۵۰ هزار تومان</b><br>
+        نگهداری ماهانه ابزارها (فلش‌کارت، صندوق ناشناس، سایت)
+      </div>
+      <div class="impact">
+        <b>🌟 مبلغ دلخواه</b><br>
+        هرچقدر از دل برآید؛ نور است و اثر دارد
+      </div>
+    </div>
+
+    <div class="goal-box">
+      <div class="goal-top">
+        <span>🎯 هدف این ماه: تأمین هزینه ابزارها و منابع</span>
+        <span>۶۸٪</span>
+      </div>
+      <div class="goal-bar"><div class="goal-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💳 حمایت مستقیم (کارت‌به‌کارت)</h2>
+    <p>مبلغ دلخواهت را انتخاب کن:</p>
+
+    <div class="amounts" id="amounts">
+      <button class="amount-btn active" data-amount="50000">۵۰ هزار تومان</button>
+      <button class="amount-btn" data-amount="100000">۱۰۰ هزار تومان</button>
+      <button class="amount-btn" data-amount="150000">۱۵۰ هزار تومان</button>
+      <button class="amount-btn" data-amount="200000">۲۰۰ هزار تومان</button>
+      <button class="amount-btn" data-amount="custom">🌟 مبلغ دلخواه</button>
+    </div>
+
+    <div class="custom-amount-wrap" id="custom-wrap">
+      <label>مبلغ دلخواه (به تومان):</label>
+      <input id="custom-amount" type="number" inputmode="numeric" placeholder="مثلاً 75000" min="1000" step="1000">
+    </div>
+
+    <div class="card-box">
+      <div class="card-label">شماره کارت (بانک سامان)</div>
+      <div class="card-number" id="card-number">6219-8614-5339-9593</div>
+      <div class="card-owner">به نام: <b>محمد حسین دبیری</b></div>
+    </div>
+
+    <button class="btn primary" onclick="copyCard()">📋 کپی شماره کارت</button>
+    <button class="btn secondary" onclick="copyReceipt()">🧾 کپی متن رسید برای ارسال</button>
+
+    <div class="note">
+      🔒 تمام مبلغ مستقیماً به حساب مدیر کانال (محمد حسین دبیری) واریز می‌شود و صرف تولید محتوا،
+      خرید منابع و نگهداری ابزارهای رایگان کانال می‌گردد.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📌 بعد از واریز چه کنم؟</h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">۱</div><div>مبلغ دلخواهت را به کارت بالا واریز کن.</div></div>
+      <div class="step"><div class="step-num">۲</div><div>روی دکمه «کپی متن رسید» بزن و آن را در صندوق پیام ناشناس کانال یا دایرکت بفرست.</div></div>
+      <div class="step"><div class="step-num">۳</div><div>اگر دوست داشتی، نام یا نام مستعارت را بگو تا در فهرست <b>حامیان نور</b> ثبت شود (اختیاری و کاملاً ناشناس).</div></div>
+    </div>
+
+    <p style="margin-top:12px">
+      📩 صندوق پیام ناشناس:
+      <a href="https://eitaa.com/anonymous_app/app?startapp=dyt8vnyt5t4d&btn=حرف.ناشناس" target="_blank">ارسال پیام ناشناس</a>
+    </p>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h2>🌱 یک جمله برای تو</h2>
+    <p style="font-style:italic;opacity:.9">
+      «کتاب‌خوانی فقط خواندن نیست؛ ساختن انسانی‌ست که فردا کمی مهربان‌تر و روشن‌تر است.
+      تو امروز داری در ساختن همان فردا شریک می‌شوی.»
+    </p>
+    <p style="margin-top:12px;font-size:13px">
+      کانال ما: <a href="https://eitaa.com/ketabkhanhair" target="_blank">@ketabkhanhair</a>
+    </p>
+  </div>
+
+  <div class="footer">آکادمی کتابخوانی نور — سپاس از همراهی شما 🌿📚</div>
+</div>
+
+<script>
+const RAW_CARD = "6219861453399593";
+const CARD_OWNER = "محمد حسین دبیری";
+
+let selectedAmount = 50000;
+let isCustom = false;
+
+const customWrap = document.getElementById("custom-wrap");
+const customInput = document.getElementById("custom-amount");
+
+document.querySelectorAll(".amount-btn").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".amount-btn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+
+    if (b.dataset.amount === "custom"){
+      isCustom = true;
+      customWrap.classList.add("show");
+      customInput.focus();
+    } else {
+      isCustom = false;
+      customWrap.classList.remove("show");
+      selectedAmount = parseInt(b.dataset.amount, 10);
+    }
+  };
+});
+
+function getFinalAmount(){
+  if (isCustom){
+    const v = parseInt(customInput.value, 10);
+    return (v && v > 0) ? v : null;
+  }
+  return selectedAmount;
+}
+
+function toast(msg){
+  let el = document.getElementById("toast");
+  if(!el){ el = document.createElement("div"); el.id="toast"; el.className="toast"; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function copyText(text, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast(okMsg)).catch(fallback);
+  } else {
+    fallback();
+  }
+  function fallback(){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(okMsg); } catch(e){ alert("کپی نشد؛ دستی یادداشت کن."); }
+    document.body.removeChild(ta);
+  }
+}
+
+function copyCard(){
+  copyText(RAW_CARD, "شماره کارت کپی شد ✅");
+}
+
+function copyReceipt(){
+  const amount = getFinalAmount();
+  if (!amount){
+    toast("لطفاً مبلغ دلخواه را وارد کن");
+    if (isCustom) customInput.focus();
+    return;
+  }
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  const amountFa = fa(amount.toLocaleString("en-US"));
+
+  const text =
+`سلام و خسته نباشید 🌿
+حمایت مالی از آکادمی کتابخوانی نور:
+💰 مبلغ: ${amountFa} تومان
+💳 واریز به کارت: ${RAW_CARD}
+👤 به نام: ${CARD_OWNER}
+🔢 ۴ رقم آخر کارت من: ....
+
+پیام من ناشناس است؛ لطفاً همین پیام را برای ثبت حمایت در نظر بگیرید.`;
+  copyText(text, "متن رسید کپی شد ✅ حالا در صندوق ناشناس بفرست");
+}
+</script>
+</body>
+</html>
