@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فلش‌کارت‌های آکادمی کتاب‌خوانی نور</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;color:#fff;min-height:100vh;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(232,184,109,.22),transparent 60%),
+             radial-gradient(700px 500px at 0% 100%,rgba(43,122,120,.38),transparent 60%),
+             linear-gradient(160deg,#081626,#0f2a3d);
+  padding:22px 16px 40px;position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+body::before{width:420px;height:420px;background:radial-gradient(circle,#e8b86d,transparent 70%);top:-160px;right:-140px}
+body::after{width:520px;height:520px;background:radial-gradient(circle,#2b7a78,transparent 70%);bottom:-200px;left:-180px}
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto}
+.brand{text-align:center;margin-bottom:14px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;
+  background:linear-gradient(135deg,rgba(232,184,109,.25),rgba(43,122,120,.25));
+  border:1px solid rgba(255,255,255,.14);color:#f7d9a4}
+.brand h1{font-size:22px;margin:10px 0 4px}
+.brand .sub{font-size:12.5px;opacity:.75}
+
+.top-actions{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.mini{font-family:inherit;font-size:12.5px;padding:9px 14px;border-radius:11px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  color:#eaf2f9;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.mini:hover{background:rgba(255,255,255,.14)}
+.mini.gold{background:linear-gradient(135deg,#e8b86d,#f0c987);color:#2a1c08;border-color:transparent;font-weight:800}
+.mini.gold:hover{filter:brightness(1.05)}
+.mini.danger{background:rgba(220,90,90,.14);color:#ffb3b3;border-color:rgba(220,90,90,.35)}
+.mini.danger:hover{background:rgba(220,90,90,.24)}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);color:#dbe7f0;font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#e8b86d,#f0c987);color:#2a1c08;font-weight:800;border-color:transparent}
+
+.stage{perspective:1400px;height:320px;margin:6px 0 12px}
+.flashcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.4,.1,.2,1);cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:26px;padding:64px 22px 54px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;overflow:hidden;
+  box-shadow:0 26px 60px rgba(0,0,0,.42)}
+.front{background:linear-gradient(160deg,#fffdf8,#f5ebd8);color:#26303a;border:1px solid rgba(232,184,109,.55)}
+.front::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#e8b86d,#f6e3bb,#e8b86d)}
+.back{background:linear-gradient(160deg,#1d5957,#123a4a);color:#fff;transform:rotateY(180deg);border:1px solid rgba(255,255,255,.12)}
+.back::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#3fa7a2,#1d5957,#3fa7a2)}
+.corner{position:absolute;top:16px;right:18px;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px}
+.front .corner{background:rgba(232,184,109,.3);color:#8a5a1a}
+.back .corner{background:rgba(255,255,255,.16);color:#fff}
+.cat-tag{position:absolute;top:18px;left:18px;font-size:11.5px;color:#a08252;font-weight:700}
+.content{font-size:19px;font-weight:700;line-height:1.95;white-space:pre-line;width:100%;max-height:100%;overflow-y:auto}
+.back .content{font-size:15.5px;font-weight:500;line-height:2.05;color:#eaf5f4}
+
+.progress{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:6px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#e8b86d,#f6e0b5);transition:width .35s}
+.counter{font-size:12px;opacity:.85;text-align:center;margin-top:8px}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:16px}
+.mark-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn{font-family:inherit;font-size:14px;font-weight:700;border-radius:14px;padding:12px 16px;border:none;cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#e8b86d,#f3d29b);color:#2a1c08;box-shadow:0 10px 26px rgba(232,184,109,.3)}
+.btn.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.btn.ok{background:rgba(46,160,120,.2);color:#8ff0c8;border:1px solid rgba(46,160,120,.42)}
+.btn.no{background:rgba(220,90,90,.18);color:#ffb3b3;border:1px solid rgba(220,90,90,.38)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.shuffle-wrap{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;background:rgba(3,10,18,.75);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:center;z-index:50;padding:24px 14px;overflow-y:auto}
+.modal.open{display:flex}
+.modal-card{width:100%;max-width:460px;background:#0f2233;border:1px solid rgba(255,255,255,.13);
+  border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55);margin:auto}
+.modal-card h3{margin-bottom:6px;color:#f7d9a4;font-size:18px}
+.modal-card .hint{font-size:12px;opacity:.7;line-height:1.8;margin-bottom:10px}
+.modal-card label{display:block;font-size:12px;color:rgba(255,255,255,.7);margin:12px 0 6px;font-weight:700}
+.modal-card input,.modal-card textarea{width:100%;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;color:#fff;
+  font-family:inherit;font-size:14px;outline:none}
+.modal-card input:focus,.modal-card textarea:focus{border-color:#e8b86d}
+.modal-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.modal-actions .btn{flex:1;min-width:120px}
+
+.custom-list{max-height:280px;overflow-y:auto;margin-top:10px;padding:2px}
+.custom-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ci-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.ci-cat{font-size:11px;color:#f0c987;font-weight:700;background:rgba(232,184,109,.15);
+  padding:2px 9px;border-radius:999px}
+.ci-del{font-family:inherit;font-size:11px;padding:3px 9px;border-radius:8px;
+  background:rgba(220,90,90,.15);color:#ffb3b3;border:1px solid rgba(220,90,90,.4);cursor:pointer}
+.ci-q{font-size:13px;color:#eaf2f9;line-height:1.7}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(18px);
+  background:rgba(18,40,55,.96);border:1px solid rgba(255,255,255,.16);
+  padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;transition:.3s;
+  z-index:60;pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="brand">
+    <span class="badge">📚 آکادمی کتاب‌خوانی نور</span>
+    <h1>فلش‌کارت‌های کتاب‌خوانی</h1>
+    <p class="sub">روی کارت بزن تا بچرخد • با کشیدن انگشت ورق بزن</p>
+  </header>
+
+  <div class="top-actions">
+    <button class="mini gold" id="open-add">＋ کارت جدید</button>
+    <button class="mini" id="open-backup">💾 کارت‌های من</button>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="stage">
+    <div class="flashcard" id="card">
+      <div class="face front">
+        <div class="corner">سوال</div>
+        <div class="cat-tag" id="cat-tag"></div>
+        <div class="content" id="front"></div>
+      </div>
+      <div class="face back">
+        <div class="corner">پاسخ</div>
+        <div class="content" id="back"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress"><div class="fill" id="fill"></div></div>
+  <div class="counter" id="counter">۰ / ۰</div>
+
+  <div class="controls">
+    <button class="btn ghost" id="prev">→ قبلی</button>
+    <button class="btn primary" id="flip">برگردان</button>
+    <button class="btn ghost" id="next">بعدی ←</button>
+  </div>
+
+  <div class="mark-row">
+    <button class="btn ok" id="ok">✅ بلد بودم</button>
+    <button class="btn no" id="no">❌ بلد نبودم</button>
+  </div>
+
+  <div class="shuffle-wrap">
+    <button class="mini" id="shuffle">🔀 بر زدن</button>
+    <button class="mini danger" id="reset-progress">🔄 بازنشانی پیشرفت</button>
+  </div>
+</div>
+
+<!-- مودال: افزودن کارت -->
+<div class="modal" id="addModal">
+  <div class="modal-card">
+    <h3>＋ افزودن کارت جدید</h3>
+    <p class="hint">
+      کارتی که اینجا می‌سازی در همین مرورگر ذخیره می‌شود و هر وقت برگردی همان‌جاست.
+      برای اینکه دیگران هم ببینند، از «کارت‌های من → کپی برای انتشار» استفاده کن.
+    </p>
+    <label>دسته‌بندی</label>
+    <input id="new-cat" list="cat-list" placeholder="مثلاً نقل‌قول">
+    <datalist id="cat-list"></datalist>
+    <label>سوال (روی کارت)</label>
+    <textarea id="new-q" rows="3" placeholder="متن سوال..."></textarea>
+    <label>پاسخ (پشت کارت)</label>
+    <textarea id="new-a" rows="4" placeholder="متن پاسخ..."></textarea>
+    <div class="modal-actions">
+      <button class="btn primary" id="save-card">ذخیره کارت</button>
+      <button class="btn ghost" id="close-add">بستن</button>
+    </div>
+  </div>
+</div>
+
+<!-- مودال: کارت‌های من / پشتیبان -->
+<div class="modal" id="backupModal">
+  <div class="modal-card">
+    <h3>💾 کارت‌های من</h3>
+    <p class="hint">
+      کارت‌هایی که خودت ساخته‌ای اینجا هستند. با «پشتیبان» یک فایل JSON می‌گیری که هر وقت خواستی
+      می‌توانی با «بازیابی» برگردانی (حتی روی گوشی یا مرورگر دیگر).
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn primary" id="export-btn">⬇ پشتیبان (دانلود فایل)</button>
+      <button class="btn ghost" id="import-btn">⬆ بازیابی از فایل</button>
+      <input type="file" id="import-file" accept=".json" style="display:none">
+    </div>
+    <div class="modal-actions" style="margin-top:8px">
+      <button class="btn ghost" id="copy-array-btn" style="flex:1">📋 کپی برای انتشار در کانال</button>
+      <button class="btn ghost" id="close-backup" style="flex:0 0 auto;min-width:80px">بستن</button>
+    </div>
+
+    <h3 style="margin-top:18px;font-size:14px;color:#f0c987">فهرست کارت‌های من</h3>
+    <div class="custom-list" id="custom-list"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   فقط ۱ کارت نمونه — بقیه را خودت با دکمه «＋ کارت جدید» می‌سازی
+   یا از «کارت‌های من → کپی برای انتشار» به اینجا می‌آوری
+   ═══════════════════════════════════════════════ */
+const BASE_CARDS = [
+  { cat:"نقل‌قول", q:"«همه حیوانات برابرند، اما بعضی برابرترند.»",
+    a:"از «قلعه حیوانات» — جورج اورول.\nکنایه‌ای تلخ از انقلاب‌هایی که خودشان به دیکتاتوری می‌رسند." }
+];
+
+/* ═══════════ ذخیره‌سازی ═══════════ */
+const STORE_KEY  = "noor_fc_state_v4";
+const CUSTOM_KEY = "noor_fc_custom_v4";
+
+let customCards = [];
+try { customCards = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); } catch(e){ customCards = []; }
+
+let st = { cat:"همه", idx:{}, known:{} };
+try { Object.assign(st, JSON.parse(localStorage.getItem(STORE_KEY) || "{}")); } catch(e){}
+if (!st.idx) st.idx = {};
+if (!st.known) st.known = {};
+if (!st.cat) st.cat = "همه";
+
+function saveState(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch(e){} }
+function saveCustom(){ try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customCards)); } catch(e){} }
+
+/* ═══════════ کمکی‌ها ═══════════ */
+const $ = id => document.getElementById(id);
+const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const newId = () => "c_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+
+function cardId(c){ return c.id || ("b|" + (c.cat||"") + "|" + (c.q||"")); }
+function allCards(){
+  return BASE_CARDS.map(c => ({ ...c, id: cardId(c) })).concat(customCards);
+}
+function cats(){
+  const set = ["همه"];
+  allCards().forEach(c => { if (c.cat && !set.includes(c.cat)) set.push(c.cat); });
+  return set;
+}
+function list(cat){
+  if (cat === "همه") return allCards();
+  return allCards().filter(c => c.cat === cat);
+}
+
+let toastTimer = null;
+function toast(msg){
+  let el = document.getElementById("toast");
+  if (!el){ el = document.createElement("div"); el.id = "toast"; el.className = "toast"; document.body.appendChild(el); }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+/* ═══════════ رندر ═══════════ */
+let flipped = false;
+
+function renderTabs(){
+  const box = $("tabs"); box.innerHTML = "";
+  cats().forEach(c => {
+    const b = document.createElement("button");
+    b.className = "tab" + (c === st.cat ? " active" : "");
+    b.textContent = c;
+    b.onclick = () => { st.cat = c; saveState(); render(); };
+    box.appendChild(b);
+  });
+}
+
+function render(){
+  if (!cats().includes(st.cat)) st.cat = "همه";
+  renderTabs();
+
+  const arr = list(st.cat);
+  const total = arr.length;
+  let i = st.idx[st.cat] || 0;
+  if (i >= total) i = total - 1;
+  if (i < 0) i = 0;
+  st.idx[st.cat] = i;
+
+  $("card").classList.remove("flipped");
+  flipped = false;
+
+  if (!total){
+    $("front").textContent = "کارتی در این دسته نیست";
+    $("back").textContent = "";
+    $("cat-tag").textContent = "";
+    $("counter").textContent = "۰ / ۰";
+    $("fill").style.width = "0%";
+    $("prev").disabled = true;
+    $("next").disabled = true;
+    return;
+  }
+
+  const c = arr[i];
+  $("front").textContent = c.q;
+  $("back").textContent = c.a;
+  $("cat-tag").textContent = c.cat || "";
+
+  const knownCount = arr.filter(x => st.known[cardId(x)]).length;
+  $("counter").textContent = fa(i + 1) + " / " + fa(total) + "  •  بلد بودم: " + fa(knownCount);
+  $("fill").style.width = ((i + 1) / total * 100) + "%";
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === total - 1;
+}
+
+/* ═══════════ اکشن‌ها ═══════════ */
+function flip(){ flipped = !flipped; $("card").classList.toggle("flipped", flipped); }
+function goNext(){
+  const arr = list(st.cat); const i = st.idx[st.cat] || 0;
+  if (i < arr.length - 1){ st.idx[st.cat] = i + 1; saveState(); render(); }
+}
+function goPrev(){
+  const i = st.idx[st.cat] || 0;
+  if (i > 0){ st.idx[st.cat] = i - 1; saveState(); render(); }
+}
+function mark(ok){
+  const arr = list(st.cat); const i = st.idx[st.cat] || 0;
+  if (!arr.length) return;
+  const id = cardId(arr[i]);
+  if (ok) st.known[id] = true; else delete st.known[id];
+  saveState();
+  if (i < arr.length - 1){ st.idx[st.cat] = i + 1; }
+  render();
+}
+
+$("flip").onclick  = flip;
+$("prev").onclick  = goPrev;
+$("next").onclick  = goNext;
+$("ok").onclick    = () => mark(true);
+$("no").onclick    = () => mark(false);
+
+/* 🔀 بر زدن */
+$("shuffle").onclick = () => {
+  const arr = list(st.cat);
+  if (st.cat === "همه"){
+    st.idx[st.cat] = 0; saveState(); render(); toast("به اول برگشتیم");
+    return;
+  }
+  for (let k = arr.length - 1; k > 0; k--){
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  st.idx[st.cat] = 0; saveState(); render();
+};
+
+/* 🔄 بازنشانی پیشرفت (بلد بودم / بلد نبودم + جای فعلی) */
+$("reset-progress").onclick = () => {
+  const cat = st.cat;
+  const label = cat === "همه" ? "همه دسته‌ها" : ("دسته «" + cat + "»");
+  const isAll = cat === "همه";
+  const msg = isAll
+    ? "پیشرفت همه دسته‌ها (بلد بودم‌ها و جای فعلی) صفر شود؟"
+    : "پیشرفت " + label + " (بلد بودم‌ها و جای فعلی) صفر شود؟";
+  if (!confirm(msg)) return;
+
+  if (isAll){
+    st.known = {};
+    st.idx = {};
+  } else {
+    const arr = list(cat);
+    arr.forEach(c => { delete st.known[cardId(c)]; });
+    st.idx[cat] = 0;
+  }
+  saveState();
+  render();
+  toast("پیشرفت بازنشانی شد 🔄");
+};
+
+/* ═══════════ مودال: افزودن کارت ═══════════ */
+const addModal = $("addModal");
+
+function openAdd(){
+  const dl = $("cat-list");
+  dl.innerHTML = cats().filter(c => c !== "همه").map(c =>
+    `<option value="${escapeHtml(c)}"></option>`
+  ).join("");
+  $("new-cat").value = (st.cat !== "همه") ? st.cat : "";
+  $("new-q").value = "";
+  $("new-a").value = "";
+  addModal.classList.add("open");
+  setTimeout(() => $("new-q").focus(), 100);
+}
+$("open-add").onclick = openAdd;
+$("close-add").onclick = () => addModal.classList.remove("open");
+
+$("save-card").onclick = () => {
+  const cat = ($("new-cat").value.trim() || "سایر");
+  const q   = $("new-q").value.trim();
+  const a   = $("new-a").value.trim();
+  if (q.length < 2 || a.length < 2){
+    toast("سوال و پاسخ را کامل بنویس");
+    return;
+  }
+  customCards.push({ id: newId(), cat, q, a });
+  saveCustom();
+  addModal.classList.remove("open");
+  st.cat = cat;
+  st.idx[cat] = list(cat).length - 1;
+  saveState();
+  render();
+  toast("کارت جدید ذخیره شد ✅");
+};
+
+/* ═══════════ مودال: کارت‌های من ═══════════ */
+const backupModal = $("backupModal");
+$("open-backup").onclick = () => { renderCustomList(); backupModal.classList.add("open"); };
+$("close-backup").onclick = () => backupModal.classList.remove("open");
+
+function renderCustomList(){
+  const box = $("custom-list");
+  if (!customCards.length){
+    box.innerHTML = '<p style="font-size:12px;opacity:.65;text-align:center;padding:14px">هنوز کارتی نساخته‌ای.</p>';
+    return;
+  }
+  box.innerHTML = customCards.map(c => `
+    <div class="custom-item">
+      <div class="ci-head">
+        <span class="ci-cat">${escapeHtml(c.cat || "سایر")}</span>
+        <button class="ci-del" data-id="${escapeHtml(c.id)}">حذف</button>
+      </div>
+      <div class="ci-q">${escapeHtml(c.q)}</div>
+    </div>
+  `).join("");
+  box.querySelectorAll(".ci-del").forEach(b => {
+    b.onclick = () => {
+      const id = b.getAttribute("data-id");
+      if (!confirm("این کارت حذف شود؟")) return;
+      customCards = customCards.filter(c => c.id !== id);
+      saveCustom();
+      render();
+      renderCustomList();
+      toast("کارت حذف شد");
+    };
+  });
+}
+
+/* پشتیبان: دانلود JSON */
+$("export-btn").onclick = () => {
+  const data = {
+    type: "noor-flashcards-backup",
+    version: 1,
+    exported_at: new Date().toISOString(),
+    cards: customCards
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "noor-flashcards-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast("فایل پشتیبان دانلود شد");
+};
+
+/* بازیابی از فایل */
+$("import-btn").onclick = () => $("import-file").click();
+$("import-file").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      let cards = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
+      if (!cards) throw new Error("ساختار فایل معتبر نیست");
+
+      let added = 0, skipped = 0;
+      cards.forEach(c => {
+        if (!c || !c.q || !c.a) { skipped++; return; }
+        const q = String(c.q).trim();
+        const a = String(c.a).trim();
+        const cat = String(c.cat || "سایر").trim();
+        if (q.length < 2 || a.length < 2) { skipped++; return; }
+        if (customCards.some(x => x.q === q)) { skipped++; return; }
+        if (BASE_CARDS.some(x => x.q === q)) { skipped++; return; }
+        customCards.push({ id: newId(), cat, q, a });
+        added++;
+      });
+      saveCustom();
+      render();
+      renderCustomList();
+      toast(added + " کارت اضافه شد" + (skipped ? " • " + skipped + " تکراری رد شد" : ""));
+    } catch (err) {
+      alert("خطا در خواندن فایل: " + err.message);
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+};
+
+/* کپی BASE_CARDS برای انتشار به همه */
+$("copy-array-btn").onclick = () => {
+  const all = allCards().map(c => ({ cat: c.cat, q: c.q, a: c.a }));
+  const text =
+    "const BASE_CARDS = [\n" +
+    all.map(c =>
+      "  { cat:" + JSON.stringify(c.cat) +
+      ", q:" + JSON.stringify(c.q) +
+      ", a:" + JSON.stringify(c.a) + " },"
+    ).join("\n") +
+    "\n];";
+
+  const done = () => toast("متن BASE_CARDS کپی شد — در index.html جایگزینش کن");
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+  function fallbackCopy(){
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch(err){ alert("کپی نشد. دستی کپی کن."); }
+    document.body.removeChild(ta);
+  }
+};
+
+/* ═══════════ لمس و کیبورد ═══════════ */
+const card = $("card");
+let sx = 0, sy = 0, swiped = false;
+card.addEventListener("touchstart", e => {
+  const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; swiped = false;
+}, { passive: true });
+card.addEventListener("touchend", e => {
+  const t = e.changedTouches[0];
+  const dx = t.clientX - sx, dy = t.clientY - sy;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 55){
+    swiped = true; setTimeout(() => swiped = false, 400);
+    if (dx < 0) goNext(); else goPrev();
+  }
+}, { passive: true });
+card.addEventListener("click", () => { if (!swiped) flip(); });
+
+document.addEventListener("keydown", e => {
+  if (addModal.classList.contains("open") || backupModal.classList.contains("open")) return;
+  if (e.code === "Space" || e.code === "Enter"){ e.preventDefault(); flip(); }
+  else if (e.key === "ArrowLeft")  goNext();
+  else if (e.key === "ArrowRight") goPrev();
+});
+
+render();
+</script>
+</body>
+</html>
